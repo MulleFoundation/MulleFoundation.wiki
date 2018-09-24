@@ -9,5 +9,7 @@ Classes and Protocols that do not exist in Apple Foundation are prefixed with "M
 Private Classes are privatized through their header only, there is no "_" prefix for private classes.
 Why ? Because the "non-portable" part is already conveyed through "MF". For classes that are not documented and might go away, choose a different prefix or suffix,
 
+### File
+
 The "_" prefix is now solely to be used for generated headers and sources.
 
