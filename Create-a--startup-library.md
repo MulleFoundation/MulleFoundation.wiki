@@ -47,3 +47,18 @@ include( _Headers)
 #
 ```
 
+## Customize CMakeLists.txt
+
+Add these lines atop `if( LINK_PHASE)`:
+ 
+```
+if( BUILD_SHARED_LIBS)
+   message( FATAL_ERROR "Startup library must be built static")
+endif()
+
+unset( STARTUP_LIBRARY_NAME)
+
+# this is an option
+set( CREATE_OBJC_LOADER_INC OFF)
+
+```
