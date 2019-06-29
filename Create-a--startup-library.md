@@ -56,11 +56,14 @@ if( BUILD_SHARED_LIBS)
    message( FATAL_ERROR "Startup library must be built static")
 endif()
 
-unset( STARTUP_LIBRARY_NAME)
-
 # this is an option
 set( CREATE_OBJC_LOADER_INC OFF)
+```
 
+Add this line behind the `endif()` of `if( LINK_PHASE)`:
+
+```
+unset( STARTUP_LIBRARY_NAME)
 ```
 
 ## Create the startup file
