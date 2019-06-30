@@ -5,6 +5,13 @@ regular library project:
 mulle-sde init -m foundation/objc-developer Foo-startup
 ```
 
+## Add your library remove defaults ones
+
+```
+rm -f .mulle/etc/sourcetree/config
+mulle-sde dependency add --objc --github my-github Foo
+```
+
 ## Customize CMakeLists.txt
 
 Add these lines atop `if( LINK_PHASE)`:
