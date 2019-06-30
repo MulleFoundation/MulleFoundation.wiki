@@ -8,7 +8,7 @@ mulle-sde init -m foundation/objc-developer Foo-startup
 ## Add your library remove defaults ones
 
 ```
-rm -f .mulle/etc/sourcetree/config
+mulle-sde dependency remove Foundation
 mulle-sde dependency add --objc --github my-github Foo
 ```
 
