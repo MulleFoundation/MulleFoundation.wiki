@@ -32,7 +32,7 @@ Also edit `cmake/Headers.cmake` to remove custom code:
 cat <<EOF > cmake/Headers.cmake
 #
 # The following includes include definitions generated
-# during `mulle-sde update`. Don't edit those files. They are
+# during \`mulle-sde update\`. Don't edit those files. They are
 # overwritten frequently.
 #
 # === MULLE-SDE START ===
@@ -45,6 +45,7 @@ include( _Headers)
 #
 # You can put more source and resource file definitions here.
 #
+EOF
 ```
 
 ## Customize CMakeLists.txt
