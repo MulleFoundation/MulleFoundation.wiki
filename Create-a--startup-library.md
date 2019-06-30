@@ -79,7 +79,7 @@ EOF
 ## Remove useless files
 
 ```
-rm src/*-standalone.m src/*.inc MulleObjCLoader+*
+rm src/*-standalone.m src/*.inc src/MulleObjCLoader+*
 ```
 
 
