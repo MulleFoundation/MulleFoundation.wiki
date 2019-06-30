@@ -5,6 +5,26 @@ regular library project:
 mulle-sde init -m foundation/objc-developer Foo-startup
 ```
 
+## Customize CMakeLists.txt
+
+Add these lines atop `if( LINK_PHASE)`:
+ 
+```
+if( BUILD_SHARED_LIBS)
+   message( FATAL_ERROR "Startup library must be built static")
+endif()
+
+# this is an option
+set( CREATE_OBJC_LOADER_INC OFF)
+```
+
+Add this line behind the `endif()` of `if( LINK_PHASE)`:
+
+```
+unset( STARTUP_LIBRARY_NAME)
+```
+
+
 ## Reduce patternfiles to match -startup.m as regular source
 
 Technically you don't need to postfix your startup file, with `-startup.m`, so 
@@ -17,7 +37,8 @@ mulle-sde patternfile remove 80-source--stage2-sources
 mulle-sde patternfile remove 80-source--standalone-sources
 mulle-sde patternfile remove 80-source--startup-sources
 ```
-## Remove headers from project (if any)
+
+## Remove headers from project
 
 And suppress generation of new ones
 
@@ -48,24 +69,12 @@ include( _Headers)
 EOF
 ```
 
-## Customize CMakeLists.txt
-
-Add these lines atop `if( LINK_PHASE)`:
- 
-```
-if( BUILD_SHARED_LIBS)
-   message( FATAL_ERROR "Startup library must be built static")
-endif()
-
-# this is an option
-set( CREATE_OBJC_LOADER_INC OFF)
-```
-
-Add this line behind the `endif()` of `if( LINK_PHASE)`:
+## Remove useless files
 
 ```
-unset( STARTUP_LIBRARY_NAME)
+rm src/*-standalone.m src/*.inc MulleObjCLoader+*
 ```
+
 
 ## Create the startup file
 
