@@ -5,7 +5,7 @@ regular library project:
 mulle-sde init -m foundation/objc-developer Foo-startup
 ```
 
-## Add your library remove defaults ones
+## Add your library, remove defaults one
 
 ```
 mulle-sde dependency remove Foundation
